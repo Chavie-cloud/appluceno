@@ -1,0 +1,904 @@
+body {
+    background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 50%, #1e1e1e 100%);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    user-select: none;
+    -ms-user-select: none;
+    moz-user-select: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+.header-wrapper {
+    position: relative;
+    margin: 0 auto 10px;
+    max-width: 1500px;
+}
+
+.header {
+    background-color: #2D504C;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 20px;
+    min-height: 80px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-logo {
+    max-height: 50px;
+    max-width: 120px;
+    border-radius: 30px;
+}
+.header-logo{
+    cursor: grabbing;
+}
+.school-name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.header-center {
+    text-align: center;
+}
+
+.header-center h2 {
+    margin: 0;
+    font-size: 24px;
+}
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 20px;
+}
+
+.section {
+    border: 1px solid #555;
+    padding: 15px;
+    flex: 1 1 320px;
+    min-width: 320px;
+    background: rgba(255,255,255,0.05);
+}
+
+.input-group {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    background: white;
+    border: none;
+}
+
+.btn-container {
+    margin-top: 20px;
+    text-align: right;
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+}
+
+.btn-save {
+    background-color: white;
+    color: black;
+}
+
+.btn-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    background: #4e8a7f;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+}
+
+.btn-view:hover {
+    background: #3f6e68;    
+}
+
+.admin-login-wrapper p {
+    margin-top: 0;
+    color: #d6d6d6;
+}
+
+.admin-login-error {
+    color: #ff7c7c;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#student-records {
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.students-table {
+    width: auto;
+    max-width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.students-table th,
+.students-table td {
+    border: 1px solid #555;
+    padding: 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.students-table img.preview-thumb {
+    max-width: 100px;
+    border-radius: 4px;
+    cursor: zoom-in;
+}
+
+.zoom-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.zoom-overlay.active {
+    display: flex;
+}
+
+.zoom-content {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.zoom-content img {
+    max-width: 100vw;
+    max-height: 100vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.close-zoom-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.students-table th {
+    background: #2D504C;
+}
+
+.welcome-section {
+    text-align: center;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, rgba(45, 80, 76, 0.15) 0%, rgba(78, 138, 127, 0.1) 100%);
+    margin: 30px auto;
+    border-radius: 20px;
+    max-width: 1200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 1s ease-out;
+}
+
+.welcome-section h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+    color: #4e8a7f;
+    font-weight: 800;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+    animation: slideInFromLeft 1.2s ease-out 0.3s both;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.welcome-section p {
+    font-size: 22px;
+    color: #e0e0e0;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+    animation: slideInFromRight 1.2s ease-out 0.6s both;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.menu-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-item {
+    flex: 1 1 320px;
+    max-width: 380px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.05) 100%);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.menu-item:nth-child(1) { animation-delay: 0.2s; }
+.menu-item:nth-child(2) { animation-delay: 0.4s; }
+.menu-item:nth-child(3) { animation-delay: 0.6s; }
+
+.menu-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(78, 138, 127, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.menu-item:hover::before {
+    left: 100%;
+}
+
+.menu-item:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    border-color: rgba(78, 138, 127, 0.3);
+}
+
+.menu-link {
+    display: block;
+    padding: 30px 25px;
+    text-decoration: none !important;
+    color: white;
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.menu-link:hover {
+    text-decoration: none !important;
+    color: white;
+}
+
+.menu-link h3 {
+    margin: 0 0 15px 0;
+    font-size: 32px;
+    color: #4e8a7f;
+    font-weight: 700;
+    transition: color 0.3s ease;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.menu-link:hover h3 {
+    color: #6bb39e;
+    transform: scale(1.05);
+}
+
+.menu-link p {
+    margin: 0;
+    font-size: 18px;
+    color: #d0d0d0;
+    line-height: 1.6;
+    transition: color 0.3s ease;
+    font-weight: 400;
+}
+
+.menu-link:hover p {
+    color: #f0f0f0;
+    font-weight: 500;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .welcome-section {
+        padding: 50px 20px;
+        margin: 20px;
+    }
+    
+    .welcome-section h1 {
+        font-size: 42px;
+    }
+    
+    .welcome-section p {
+        font-size: 20px;
+    }
+    
+    .menu-container {
+        gap: 20px;
+        padding: 20px 10px;
+    }
+    
+    .menu-item {
+        flex: 1 1 280px;
+        max-width: 100%;
+    }
+    
+    .menu-link {
+        padding: 25px 20px;
+    }
+    
+    .menu-link h3 {
+        font-size: 28px;
+    }
+    
+    .menu-link p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-section h1 {
+        font-size: 32px;
+    }
+    
+    .welcome-section p {
+        font-size: 18px;
+    }
+    
+    .menu-link h3 {
+        font-size: 24px;
+    }
+    
+    .menu-link p {
+        font-size: 15px;
+    }
+}
+
+/* Enhanced Form and Input Styling */
+.main-container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 30px 20px;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section {
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    flex: 1 1 320px;
+    min-width: 320px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.05) 100%);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    border-color: rgba(78, 138, 127, 0.2);
+}
+
+.section h3 {
+    margin: 0 0 25px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #4e8a7f;
+    text-align: center;
+    border-bottom: 2px solid rgba(78, 138, 127, 0.3);
+    padding-bottom: 15px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #e0e0e0;
+    transition: color 0.3s ease;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #4e8a7f;
+    box-shadow: 0 0 0 3px rgba(78, 138, 127, 0.2);
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.1) 100%);
+    transform: translateY(-1px);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+    font-style: italic;
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.radio-group label:hover {
+    background: rgba(78, 138, 127, 0.1);
+    border-color: rgba(78, 138, 127, 0.3);
+}
+
+.radio-group input[type="radio"] {
+    width: auto;
+    margin: 0;
+}
+
+/* Enhanced Button Styling */
+.btn-container {
+    margin-top: 30px;
+    text-align: center;
+}
+
+button {
+    padding: 14px 28px;
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, #4e8a7f 0%, #3a6b5f 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(78, 138, 127, 0.3);
+}
+
+.btn-save:hover {
+    background: linear-gradient(135deg, #5a9a8a 0%, #4a7b6a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(78, 138, 127, 0.4);
+}
+
+.btn-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #4e8a7f 0%, #3a6b5f 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(78, 138, 127, 0.2);
+}
+
+.btn-view:hover {
+    background: linear-gradient(135deg, #5a9a8a 0%, #4a7b6a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(78, 138, 127, 0.3);
+    text-decoration: none;
+    color: white;
+}
+
+/* Message Styling */
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+p[style*="color: #ff6b6b"] {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    color: #ff6b6b;
+}
+
+p:not([style*="color: #ff6b6b"]) {
+    background: linear-gradient(135deg, rgba(78, 138, 127, 0.1) 0%, rgba(78, 138, 127, 0.05) 100%);
+    border: 1px solid rgba(78, 138, 127, 0.3);
+    color: #4e8a7f;
+}
+
+/* Video and Canvas Styling */
+video {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    transition: border-color 0.3s ease;
+}
+
+video:hover {
+    border-color: rgba(78, 138, 127, 0.4);
+}
+
+#preview img {
+    border: 2px solid rgba(78, 138, 127, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Table Enhancements */
+.students-table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+}
+
+.students-table th,
+.students-table td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px 15px;
+    text-align: left;
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+}
+
+.students-table th {
+    background: linear-gradient(135deg, #2D504C 0%, #3a6b5f 100%);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 14px;
+}
+
+.students-table tbody tr:hover {
+    background: rgba(78, 138, 127, 0.05);
+}
+
+.students-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.students-table img.preview-thumb {
+    max-width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    cursor: zoom-in;
+    transition: all 0.3s ease;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.students-table img.preview-thumb:hover {
+    transform: scale(1.1);
+    border-color: rgba(78, 138, 127, 0.4);
+    box-shadow: 0 4px 12px rgba(78, 138, 127, 0.2);
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 1024px) {
+    .main-container {
+        padding: 20px 15px;
+        gap: 20px;
+    }
+    
+    .section {
+        flex: 1 1 280px;
+        min-width: 280px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+        padding: 15px 10px;
+        gap: 20px;
+    }
+    
+    .section {
+        flex: 1 1 auto;
+        min-width: auto;
+        padding: 20px;
+    }
+    
+    .section h3 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    
+    input,
+    select {
+        padding: 12px 14px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    .radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .radio-group label {
+        padding: 8px 12px;
+        font-size: 15px;
+    }
+    
+    button {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+    
+    .btn-view {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-container {
+        padding: 10px 5px;
+    }
+    
+    .section {
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    .section h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+    
+    .input-group {
+        margin-bottom: 15px;
+    }
+    
+    label {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+    
+    input,
+    select {
+        padding: 10px 12px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+    
+    .btn-container {
+        margin-top: 20px;
+    }
+    
+    button {
+        padding: 12px 20px;
+        font-size: 14px;
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    .students-table {
+        font-size: 14px;
+    }
+    
+    .students-table th,
+    .students-table td {
+        padding: 8px 10px;
+    }
+    
+    .students-table img.preview-thumb {
+        max-width: 50px;
+        height: 50px;
+    }
+}
+
+/* Focus and Accessibility Improvements */
+input:focus,
+select:focus,
+button:focus {
+    outline: 2px solid #4e8a7f;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .section {
+        background: white !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+    }
+    
+    .btn-view,
+    .btn-save,
+    button {
+        display: none !important;
+    }
+}
+
+#admin-login-wrapper {
+    padding: 50px 20px;
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#admin-login-wrapper .section {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+#admin-login-wrapper .section h3 {
+    color: #4e8a7f;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#admin-login-wrapper .input-group {
+    margin-bottom: 20px;
+}
+
+#admin-login-wrapper input {
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#admin-login-wrapper input:focus {
+    border-color: #4e8a7f;
+    box-shadow: 0 0 0 3px rgba(78, 138, 127, 0.2);
+}
+
+#admin-login-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 768px) {
+    #admin-login-wrapper {
+        padding: 30px 15px;
+    }
+    
+    #admin-login-wrapper .section {
+        padding: 25px;
+    }
+}
